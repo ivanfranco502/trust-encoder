@@ -1,0 +1,76 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+  background: #f7f7f8;
+  color: #1f2328;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 720px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.app h1 {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 0 0 1rem;
+  color: #57606a;
+}
+
+.app label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.app textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  padding: 0.75rem;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background: #f6f8fa;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: #eef0f2;
+}
+
+.error {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ffaaa6;
+  background: #ffebe9;
+  color: #82071e;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
