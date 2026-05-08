@@ -22,12 +22,3 @@ pnpm preview
 
 - `.github/workflows/ci.yml` runs typecheck, tests, and build on every pull request.
 - `.github/workflows/deploy.yml` re-runs the same checks on `main` and deploys `dist/` to GitHub Pages via `actions/deploy-pages`.
-
-### One-time repo setup
-
-1. **Settings → Pages**: set **Source** to **GitHub Actions**.
-2. **Settings → Branches**: add a protection rule on `main` requiring the `ci / typecheck, test, build` check to pass before merging.
-
-## Adding another encoder later
-
-`src/encoders/percent.ts` exposes `encode(input)` and `decode(input)` and a `DecodeResult` type. To add a new encoder (e.g. base64), create a sibling module with the same shape and introduce a registry/dropdown in `App.tsx`.
