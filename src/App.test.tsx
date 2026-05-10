@@ -1,9 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 
 describe('<App />', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.removeAttribute('data-theme');
+  });
+
+
   it('encodes user input when Encode is clicked', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -57,5 +63,31 @@ describe('<App />', () => {
 
     await user.click(screen.getByRole('button', { name: 'Encode' }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('renders a footer with a link to the build commit', () => {
+    render(<App />);
+    const link = screen.getByRole('link', { name: /[0-9a-f]{7}/ });
+    expect(link).toHaveAttribute('href', expect.stringMatching(/\/commit\/[0-9a-f]+$/));
+  });
+
+  it('starts in light mode and toggles to dark when the toggle is clicked', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+
+    await user.click(screen.getByRole('button', { name: /switch to dark mode/i }));
+
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('theme')).toBe('dark');
+    expect(screen.getByRole('button', { name: /switch to light mode/i })).toBeInTheDocument();
+  });
+
+  it('restores the persisted theme on mount', () => {
+    localStorage.setItem('theme', 'dark');
+    render(<App />);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(screen.getByRole('button', { name: /switch to light mode/i })).toBeInTheDocument();
   });
 });
